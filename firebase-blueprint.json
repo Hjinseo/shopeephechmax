@@ -1,0 +1,68 @@
+{
+  "entities": {
+    "Restaurant": {
+      "title": "Restaurant",
+      "description": "Information about a restaurant",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "image": { "type": "string" },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "number" },
+        "distance": { "type": "string" },
+        "deliveryTime": { "type": "string" },
+        "categories": { "type": "array", "items": { "type": "string" } },
+        "address": { "type": "string" },
+        "openingHours": { "type": "string" },
+        "menu": { "type": "array", "items": { "$ref": "Food" } }
+      },
+      "required": ["name", "image", "menu"]
+    },
+    "Food": {
+      "title": "Food",
+      "description": "Information about a food item",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "price": { "type": "number" },
+        "promoPrice": { "type": "number" },
+        "isPromoActive": { "type": "boolean" },
+        "isFlashSale": { "type": "boolean" },
+        "flashSalePrice": { "type": "number" },
+        "flashSaleSoldCount": { "type": "number" },
+        "flashSaleTotalCount": { "type": "number" },
+        "image": { "type": "string" },
+        "description": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "available": { "type": "boolean" }
+      },
+      "required": ["id", "name", "price", "image"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Information about a customer order",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "items": { "type": "array", "items": { "type": "object" } },
+        "totalPrice": { "type": "number" },
+        "status": { "type": "string", "enum": ["ORDERED", "PREPARING", "DELIVERING", "DELIVERED", "CANCELLED"] },
+        "createdAt": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "userId": { "type": "string" }
+      },
+      "required": ["id", "items", "totalPrice", "status", "createdAt", "userId"]
+    }
+  },
+  "firestore": {
+    "/restaurants/{restaurantId}": {
+      "schema": "Restaurant",
+      "description": "Collection of restaurants"
+    },
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Collection of orders"
+    }
+  }
+}
